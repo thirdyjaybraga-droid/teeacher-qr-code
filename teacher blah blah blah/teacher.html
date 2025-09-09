@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher QR Attendance</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 30px; }
+    #reader { width: 400px; margin: auto; }
+    table { margin: auto; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 10px; border: 1px solid #333; }
+    th { background: #eee; }
+    .present { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Teacher QR Attendance System</h1>
+  <div id="reader"></div>
+  
+  <h2>Attendance List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Teacher ID</th>
+        <th>Name</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="attendance-body"></tbody>
+  </table>
+
+  <script>
+    // Database of teachers
+    const teachers = [
+      { id: "T001", name: "Alice Johnson" },
+      { id: "T002", name: "Bob Smith" },
+      { id: "T003", name: "Charlie Brown" }
+    ];
+
+    // Track attendance
+    const attendance = {};
+
+    // Populate table
+    const tbody = document.getElementById("attendance-body");
+    teachers.forEach(t => {
+      attendance[t.id] = "Absent";
+      let row = document.createElement("tr");
+      row.innerHTML = <td>${t.id}</td><td>${t.name}</td><td id="status-${t.id}">Absent</td>;
+      tbody.appendChild(row);
+    });
+
+    function markAttendance(id, name) {
+      if (attendance[id] === undefined) {
+        alert("Teacher not found in database!");
+        return;
+      }
+      attendance[id] = "Present";
+      document.getElementById(status-${id}).textContent = "Present";
+      document.getElementById(status-${id}).classList.add("present");
+    }
+
+    // QR code scanner
+    function onScanSuccess(decodedText, decodedResult) {
+      console.log(Code matched = ${decodedText});
+      const [id, name] = decodedText.split("|");
+      markAttendance(id, name);
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+      "reader", { fps: 10, qrbox: 250 });
+    html5QrcodeScanner.render(onScanSuccess);
+  </script>
+</body>
+</html>
